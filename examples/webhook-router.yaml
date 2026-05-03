@@ -1,0 +1,42 @@
+server:
+  host: "127.0.0.1"
+  port: 8766
+  public_base_url: "https://hooks.example.com"
+  audit_log: "~/.hermes/logs/webhook-router.jsonl"
+  redact_fields: [token, authorization, password, secret]
+routes:
+  todoist-hermes-label:
+    listen_path: "/router/todoist-hermes-label"
+    forward_url: "http://127.0.0.1:8644/webhooks/todoist-hermes-label"
+    method: "POST"
+    verify: {type: "none"}
+    filters:
+      - expr: "event_name == 'item:updated'"
+      - expr: "contains(event_data.labels || `[]`, 'hermes')"
+    transform:
+      mode: "merge"
+      add:
+        router:
+          matched_route: "todoist-hermes-label"
+          reason: "Todoist item updated with hermes label"
+    forward: {timeout_seconds: 10, retries: 1}
+  github-issue-triage:
+    listen_path: "/router/github-issue-triage"
+    forward_url: "http://127.0.0.1:8644/webhooks/github-issue-triage"
+    method: "POST"
+    verify:
+      type: "github_hmac_sha256"
+      secret_env: "GITHUB_WEBHOOK_SECRET"
+    event_headers:
+      allow:
+        X-GitHub-Event: [issues]
+    filters:
+      - expr: "action == 'labeled'"
+      - expr: "label.name == 'needs-ai'"
+    transform:
+      mode: "merge"
+      add:
+        router:
+          matched_route: "github-issue-triage"
+          original_event: "{headers.X-GitHub-Event}"
+    forward: {timeout_seconds: 10, retries: 1}

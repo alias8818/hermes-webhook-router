@@ -1,0 +1,6 @@
+{
+  "action": "labeled",
+  "label": {"name": "needs-ai"},
+  "issue": {"number": 42, "html_url": "https://github.com/example/repo/issues/42"},
+  "repository": {"full_name": "example/repo"}
+}

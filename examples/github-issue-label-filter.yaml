@@ -1,0 +1,9 @@
+routes:
+  github-issue-triage:
+    listen_path: "/router/github-issue-triage"
+    forward_url: "http://127.0.0.1:8644/webhooks/github-issue-triage"
+    verify: {type: github_hmac_sha256, secret_env: GITHUB_WEBHOOK_SECRET}
+    event_headers: {allow: {X-GitHub-Event: [issues]}}
+    filters:
+      - expr: "action == 'labeled'"
+      - expr: "label.name == 'needs-ai'"

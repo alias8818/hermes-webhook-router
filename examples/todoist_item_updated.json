@@ -1,0 +1,8 @@
+{
+  "event_name": "item:updated",
+  "event_data": {
+    "content": "Draft weekly review",
+    "labels": ["hermes"],
+    "url": "https://todoist.com/showTask?id=123"
+  }
+}

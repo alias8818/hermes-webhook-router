@@ -1,0 +1,10 @@
+name: webhook-router
+version: 0.1.0
+description: Filter and transform webhook payloads before they trigger Hermes Agent.
+provides_tools:
+  - webhook_router_status
+  - webhook_router_test
+provides_commands:
+  - webhook-router
+provides_cli:
+  - webhook-router

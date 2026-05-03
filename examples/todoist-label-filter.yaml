@@ -1,0 +1,8 @@
+routes:
+  todoist-hermes-label:
+    listen_path: "/router/todoist-hermes-label"
+    forward_url: "http://127.0.0.1:8644/webhooks/todoist-hermes-label"
+    verify: {type: none}
+    filters:
+      - expr: "event_name == 'item:updated'"
+      - expr: "contains(event_data.labels || `[]`, 'hermes')"

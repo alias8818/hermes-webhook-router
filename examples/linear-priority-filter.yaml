@@ -1,0 +1,7 @@
+routes:
+  linear-priority:
+    listen_path: "/router/linear-priority"
+    forward_url: "http://127.0.0.1:8644/webhooks/linear-priority"
+    verify: {type: generic_hmac_sha256, secret_env: LINEAR_WEBHOOK_SECRET, header: X-Linear-Signature, prefix: ""}
+    filters:
+      - expr: "data.priority >= `3`"

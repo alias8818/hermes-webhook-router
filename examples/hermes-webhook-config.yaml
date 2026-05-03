@@ -1,0 +1,14 @@
+platforms:
+  webhook:
+    enabled: true
+    extra:
+      port: 8644
+      routes:
+        todoist-hermes-label:
+          events: []
+          prompt: |
+            A Todoist task event passed the webhook-router filter.
+            Task: {event_data.content}
+            Labels: {event_data.labels}
+            URL: {event_data.url}
+          deliver: log
